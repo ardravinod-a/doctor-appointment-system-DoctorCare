@@ -1,0 +1,47 @@
+
+
+
+
+
+
+<h2>Medical Records</h2>
+
+{% for r in records %}
+<div style="border:1px solid #ccc; padding:15px; margin-bottom:15px; border-radius:6px;">
+
+    {% if user.profile.role == "doctor" %}
+        <p><b>Patient:</b> {{ r.patient.username }}</p>
+    {% else %}
+        <p><b>Doctor:</b> Dr. {{ r.doctor.username }}</p>
+    {% endif %}
+
+    <p><b>Appointment Date:</b> {{ r.appointment.date }}</p>
+    <p><b>Time:</b> {{ r.appointment.time }}</p>
+
+    <hr>
+
+    <p><b>Diagnosis:</b>
+        {{ r.diagnosis|default:"Not added yet" }}
+    </p>
+
+    <p><b>Prescription:</b>
+        {{ r.prescription|default:"Not added yet" }}
+    </p>
+
+    <p><b>Notes:</b>
+        {{ r.notes|default:"-" }}
+    </p>
+
+    {% if user.profile.role == "doctor" %}
+        <a
+            href="{% url 'edit_medical_record' r.appointment.id %}"
+            style="display:inline-block; margin-top:10px; color:#0a7bc2;"
+        >
+            ✏️ Edit Medical Record
+        </a>
+    {% endif %}
+
+</div>
+{% empty %}
+<p>No medical records found.</p>
+{% endfor %}

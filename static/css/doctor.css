@@ -1,0 +1,81 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+}
+
+/* NAVBAR */
+.doctor-navbar {
+    background: white;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e3e3e3;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+/* LOGO + TEXT */
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    width: 45px;
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0a7bc2;
+}
+
+/* NAV LINKS */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0a7bc2;
+}
+
+.nav-links li a:hover {
+    color: #055a8c;
+}
+
+/* MAIN CONTENT */
+.doctor-container {
+    padding: 35px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    animation: fadeInUp 0.7s ease-in-out;
+}
+
+/* PROFILE IMAGE */
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #0a7bc2;
+}
+
+/* ANIMATION */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

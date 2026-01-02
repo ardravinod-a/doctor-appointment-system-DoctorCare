@@ -1,0 +1,28 @@
+
+
+{% extends 'patient/base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Doctors List</h1>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+    {% for doctor in doctors %}
+    <div class="card" style="width: 250px; padding: 15px; background: white; border-radius: 8px;">
+        
+        <img src="{% static 'images/doctor3.jpg' %}" style="width:100%; border-radius:6px;">
+        
+        <h3>Dr. {{ doctor.user.username }}</h3>
+        <p><b>Specialization:</b> {{ doctor.specialization|default:"Not specified" }}</p>
+        <p><b>Experience:</b> {{ doctor.experience|default:"-" }} years</p>
+        <p><b>Phone:</b> {{ doctor.phone|default:"-" }}</p>
+
+        <a class="btn" href="/patient/appointments/">Book Now</a>
+    </div>
+    {% empty %}
+        <p>No doctors available.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

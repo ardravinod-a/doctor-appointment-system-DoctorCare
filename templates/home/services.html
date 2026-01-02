@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services | DoctorCare{% endblock %}
+
+{% block content %}
+
+<!-- HERO BANNER (OPTIONAL) -->
+<section class="services-hero fade-in-up">
+    <h1>Our Medical Services</h1>
+    <p>We provide high-quality healthcare with certified medical professionals.</p>
+</section>
+
+<!-- SERVICES GRID -->
+<section class="services-section">
+
+    <div class="services-container">
+
+        <!-- CARD 1 -->
+        <div class="service-card hover-lift fade-in-up">
+            <img src="{% static 'images/doctor1.jpg' %}" alt="General Medicine">
+            <h3>General Medicine</h3>
+            <p>Diagnosis and treatment for common health problems, fever, infections, and daily health needs.</p>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="service-card hover-lift fade-in-up">
+            <img src="{% static 'images/doctor2.jpg' %}" alt="Cardiology">
+            <h3>Cardiology</h3>
+            <p>Expert heart specialists for ECG analysis, chest pain evaluation and heart disease management.</p>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="service-card hover-lift fade-in-up">
+            <img src="{% static 'images/doctor3.jpg' %}" alt="Dental Care">
+            <h3>Dental Care</h3>
+            <p>Complete oral care including cleaning, cavity filling, braces, root canal and cosmetic dentistry.</p>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="service-card hover-lift fade-in-up">
+            <img src="{% static 'images/doctor4.png' %}" alt="Dermatology">
+            <h3>Dermatology</h3>
+            <p>Skin treatments for acne, allergies, pigmentation, hair fall, infections and cosmetic procedures.</p>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="service-card hover-lift fade-in-up">
+            <img src="{% static 'images/doctor5.png' %}" alt="Pediatrics">
+            <h3>Pediatrics</h3>
+            <p>Complete child health care including vaccination, nutrition guidance and growth assessments.</p>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="service-card hover-lift fade-in-up">
+            <img src="{% static 'images/doctor6.png' %}" alt="Orthopedics">
+            <h3>Orthopedics</h3>
+            <p>Bone & joint care including fractures, back pain, arthritis, and sports injury treatment.</p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

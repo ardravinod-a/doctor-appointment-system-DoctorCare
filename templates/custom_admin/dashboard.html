@@ -1,0 +1,155 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            padding: 20px;
+        }
+        h1, h2 { margin-bottom: 15px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+        a.button {
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            display: inline-block;
+        }
+        .approve { background: green; color: white; }
+        .complete { background: #0a7bc2; color: white; }
+        .paid { background: #27ae60; color: white; }
+        .disabled { color: gray; }
+        .done { color: green; font-weight: bold; }
+        .danger { background: red; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>Custom Admin Dashboard</h1>
+
+
+{% if messages %}
+    {% for message in messages %}
+        <div style="
+            background:#e6fff5;
+            color:#006644;
+            padding:10px;
+            margin-bottom:10px;
+            border-left:5px solid #00aa66;
+        ">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+<!-- ================= DOCTORS ================= -->
+<h2>Doctors</h2>
+<table>
+    <tr>
+        <th>Username</th>
+        <th>Specialization</th>
+        <th>Action</th>
+    </tr>
+
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.user.username }}</td>
+        <td>{{ doctor.specialization|default:"-" }}</td>
+        <td>
+            <a href="{% url 'admin_delete_doctor' doctor.user.id %}" class="button danger">
+                Delete
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No doctors found.</td></tr>
+    {% endfor %}
+</table>
+
+<!-- ================= APPOINTMENTS ================= -->
+<h2>Appointments</h2>
+<table>
+    <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Billing</th>
+        <th>Action</th>
+    </tr>
+
+    {% for appointment in appointments %}
+    <tr>
+        <td>{{ appointment.patient.username }}</td>
+        <td>{{ appointment.doctor.username }}</td>
+        <td>{{ appointment.date }}</td>
+        <td>{{ appointment.status|title }}</td>
+
+        <!-- ===== BILLING STATUS ===== -->
+        <td>
+            {% if appointment.bill %}
+                {{ appointment.bill.status|title }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+
+        <!-- ===== ACTIONS ===== -->
+        <td>
+
+            {% if appointment.status == "pending" %}
+                <a href="{% url 'admin_approve_appointment' appointment.id %}"
+                   class="button approve">
+                   Approve
+                </a>
+
+            {% elif appointment.status == "approved" %}
+                <span class="disabled">⏳ Waiting for Doctor</span>
+
+            {% elif appointment.status == "finished" %}
+                <a href="{% url 'complete_appointment' appointment.id %}"
+                   class="button complete">
+                   💳 Complete & Generate Bill
+                </a>
+
+            {% elif appointment.status == "completed" %}
+
+                {% if appointment.bill.status == "pending" %}
+                    <a href="{% url 'mark_bill_paid' appointment.bill.id %}"
+                       class="button paid">
+                       ✔ Mark Paid
+                    </a>
+                {% else %}
+                    <span class="done">✔ Paid</span>
+                {% endif %}
+
+            {% endif %}
+
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No appointments found.</td></tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

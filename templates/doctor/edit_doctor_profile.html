@@ -1,0 +1,36 @@
+
+
+{% extends "doctor/base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+<h2>Edit Profile</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Email</label><br>
+        <input type="email" name="email" value="{{ request.user.email }}" required>
+    </p>
+
+    <p>
+        <label>Specialization</label><br>
+        <input type="text" name="specialization" value="{{ profile.specialization }}">
+    </p>
+
+    <p>
+        <label>Phone</label><br>
+        <input type="text" name="phone" value="{{ profile.phone }}">
+    </p>
+
+    <p>
+        <label>Experience (Years)</label><br>
+        <input type="number" name="experience" value="{{ profile.experience }}">
+    </p>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+{% endblock %}

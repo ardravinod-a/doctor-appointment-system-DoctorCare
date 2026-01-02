@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        .container {
+            width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #0a7bc2;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+        select, input, textarea, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+        }
+        button {
+            margin-top: 15px;
+            background: #0a7bc2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #095f96;
+        }
+        .availability-box {
+            background: #f1f7ff;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+        .availability-item {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book Appointment</h2>
+
+    
+    <!-- Booking Form -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Doctor</label>
+        <select name="doctor" required>
+            <option value="">-- Select Doctor --</option>
+            {% for doctor in doctors %}
+                <option value="{{ doctor.id }}">
+                    {{ doctor.username }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- Doctor Availability -->
+        <div class="availability-box">
+            <strong>Doctor Availability</strong>
+            <hr>
+
+            {% for availability in availabilities %}
+                <div class="availability-item">
+                    <strong>{{ availability.doctor.username }}</strong> :
+                    {{ availability.day }}
+                    ({{ availability.start_time }} – {{ availability.end_time }})
+                </div>
+            {% empty %}
+                <p>No availability information available.</p>
+            {% endfor %}
+        </div>
+
+        <label>Date</label>
+        <input type="date" name="date" required>
+
+        <label>Time</label>
+        <input type="time" name="time" required>
+
+        <label>Reason</label>
+        <textarea name="reason" rows="3"></textarea>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+</div>
+
+</body>
+</html>

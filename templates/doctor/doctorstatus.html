@@ -1,0 +1,18 @@
+{% extends 'doctor/base.html' %}
+{% load static %}
+{% block title %}Status{% endblock %}
+
+{% block content %}
+<h1>Availability Status</h1>
+
+<div class="card">
+    <h3>Status: <span style="color:green;">Available ✔</span></h3>
+    <p>You are currently accepting appointments.</p>
+
+    <img src="{% static 'images/doctor3.jpg' %}" style="width:180px; border-radius:10px;">
+
+    <button style="padding:12px 25px; background:red; color:white; border:none; border-radius:7px; margin-top:15px;">
+        Change to Busy
+    </button>
+</div>
+{% endblock %}

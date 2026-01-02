@@ -1,0 +1,62 @@
+
+
+
+
+{% extends 'doctor/base.html' %}
+
+{% block title %}Doctor Appointments{% endblock %}
+
+{% block content %}
+<h1>Doctor Appointments</h1>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.patient.username }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time }}</td>
+            <td>{{ appointment.status|title }}</td>
+
+            <td>
+                <!-- Medical Record -->
+                <a href="{% url 'edit_medical_record' appointment.id %}">
+                    View / Edit Medical Record
+                </a>
+
+                <br><br>
+
+                <!-- Doctor Finish Button -->
+                {% if appointment.status == "approved" %}
+                    <a href="{% url 'doctor_finish_appointment' appointment.id %}"
+                       style="color: green; font-weight: bold;">
+                        ✔ Mark as Finished
+                    </a>
+
+                {% elif appointment.status == "finished" %}
+                    <span style="color: orange;">
+                        ⏳ Waiting for Admin
+                    </span>
+
+                {% elif appointment.status == "completed" %}
+                    <span style="color: gray;">
+                        ✔ Completed
+                    </span>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="5">No appointments found.</td>
+        </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

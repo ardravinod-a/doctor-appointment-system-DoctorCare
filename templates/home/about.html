@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | DoctorCare{% endblock %}
+
+{% block content %}
+
+<!-- ABOUT SECTION WITH ANIMATION -->
+<section class="about-section">
+
+    <div class="about-container">
+
+        <div class="about-image fade-in-left">
+            <img src="{% static 'images/doctor2.jpg' %}" alt="Doctors Team">
+        </div>
+
+        <div class="about-text fade-in-right">
+            <h2>About DoctorCare</h2>
+            <p>
+                DoctorCare is a trusted online platform designed to simplify doctor appointment booking.
+                We connect patients with certified doctors and offer fast, convenient health services.
+            </p>
+
+            <p>
+                With round-the-clock accessibility, we ensure that essential medical care is only a click away.
+                Our mission is to make healthcare simple, transparent, and easily accessible.
+            </p>
+
+            <a href="/services/" class="btn-primary">Explore Services</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES SECTION WITH HOVER EFFECTS -->
+<section class="why-choose-us fade-in-up">
+    <h2>Why Choose Us?</h2>
+
+    <div class="features">
+
+        <div class="feature-box hover-lift">
+            <img src="{% static 'images/doctor1.jpg' %}" class="icon-img">
+            <h3>Verified Doctors</h3>
+            <p>Our platform includes only certified and experienced doctors.</p>
+        </div>
+
+        <div class="feature-box hover-lift">
+            <img src="{% static 'images/doctor2.jpg' %}" class="icon-img">
+            <h3>Easy Booking</h3>
+            <p>Book appointments anytime with simple steps.</p>
+        </div>
+
+        <div class="feature-box hover-lift">
+            <img src="{% static 'images/doctor3.jpg' %}" class="icon-img">
+            <h3>24/7 Support</h3>
+            <p>Access guidance anytime with real-time support.</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

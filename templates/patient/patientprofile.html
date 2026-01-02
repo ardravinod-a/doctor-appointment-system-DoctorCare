@@ -1,0 +1,23 @@
+{% extends 'patient/base.html' %}
+{% load static %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<h1>My Profile</h1>
+
+<div class="card">
+    <img src="{% static 'images/patient.png' %}" alt="Profile" width="120">
+    <a href="{% url 'edit_patient_profile' %}">Edit Profile</a>
+
+
+
+    <p><strong>Username:</strong> {{ request.user.username }}</p>
+    <p><strong>Email:</strong> {{ request.user.email }}</p>
+    <p><strong>Age:</strong> {{ request.user.profile.age }}</p>
+    <p><strong>Phone:</strong> {{ request.user.profile.phone }}</p>
+    <a href="{% url 'edit_patient_profile' %}" class="btn">Edit Profile</a>
+</div>
+
+
+{% endblock %}

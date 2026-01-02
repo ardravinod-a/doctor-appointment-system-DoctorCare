@@ -1,0 +1,17 @@
+{% extends "doctor/base.html" %}
+{% load static %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Doctor Dashboard</h2>
+<p>Welcome Dr. {{ request.user.username }}</p>
+
+<div class="card">
+    <h3>Welcome, Doctor!</h3>
+    <p>Manage appointments and view patient details.</p>
+    <img src="{% static 'images/doctor4.png' %}" width="220">
+</div>
+
+{% endblock %}

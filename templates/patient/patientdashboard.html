@@ -1,0 +1,31 @@
+
+
+
+
+{% extends "patient/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Patient Dashboard</h2>
+<p>Welcome <strong>{{ request.user.username }}</strong></p>
+
+<!-- ================= NEXT APPOINTMENT (STATIC FOR NOW) ================= -->
+<div class="card">
+    <img src="{% static 'images/doctor1.jpg' %}" alt="Doctor" width="200">
+    <h3>Next Appointment</h3>
+    <p>
+        Your upcoming appointment details will appear here.
+
+
+    </p>
+    <a href="{% url 'patient_billing' %}" class="btn btn-primary">
+    Billing
+</a>
+
+</div>
+
+
+</div>
+
+{% endblock %}

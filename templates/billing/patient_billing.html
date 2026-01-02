@@ -1,0 +1,46 @@
+
+
+
+
+
+{% extends "patient/base.html" %}
+
+{% block content %}
+
+<h2>My Bills</h2>
+
+{% for bill in bills %}
+<div style="
+    border:1px solid #ccc;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:6px;
+    background:#fff;
+">
+
+    <p><b>Doctor:</b> Dr. {{ bill.appointment.doctor.username }}</p>
+    <p><b>Appointment Date:</b> {{ bill.appointment.date }}</p>
+    <p><b>Amount:</b> ₹{{ bill.amount }}</p>
+
+    <p>
+        <b>Status:</b>
+        {% if bill.status == "paid" %}
+            <span style="color:green; font-weight:bold;">
+                ✔ Paid
+            </span>
+        {% else %}
+            <span style="color:red; font-weight:bold;">
+                ⏳ Pending
+            </span>
+        {% endif %}
+    </p>
+   <p style="color:gray;font-size:14px;">
+Bills are generated after appointment completion and paid at hospital reception.
+</p>
+
+</div>
+{% empty %}
+<p>No bills available.</p>
+{% endfor %}
+
+{% endblock %}

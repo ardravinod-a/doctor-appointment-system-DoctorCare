@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DoctorCare | {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/doctor.css' %}">
+</head>
+<body>
+
+<nav class="doctor-navbar">
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" class="logo-img">
+        <span class="logo-text">DoctorCare</span>
+    </div>
+
+    <ul class="nav-links">
+        
+        <li><a href="/doctor/profile/">My Profile</a></li>
+       <li><a href="{% url 'doctor_appointments' %}">Appointments</a></li>
+        <li><a href="{% url 'doctor_availability' %}">My Availability</a></li>
+
+
+        <li><a href="/logout/">Logout</a></li>
+        
+    </ul>
+</nav>
+
+<div class="doctor-container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

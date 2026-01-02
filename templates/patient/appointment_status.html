@@ -1,0 +1,22 @@
+<h1>Appointment Status</h1>
+
+{% if appointments %}
+    {% for appointment in appointments %}
+        <div class="status-card">
+            <p><strong>Doctor:</strong> {{ appointment.doctor.username }}</p>
+            <p><strong>Date:</strong> {{ appointment.date }}</p>
+            <p><strong>Time:</strong> {{ appointment.time }}</p>
+
+            {% if appointment.status == "approved" %}
+                <p style="color: green;"><strong>Status:</strong> Confirmed</p>
+            {% elif appointment.status == "pending" %}
+                <p style="color: orange;"><strong>Status:</strong> Pending</p>
+            {% elif appointment.status == "cancelled" %}
+                <p style="color: red;"><strong>Status:</strong> Cancelled</p>
+            {% endif %}
+        </div>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>No appointments found.</p>
+{% endif %}

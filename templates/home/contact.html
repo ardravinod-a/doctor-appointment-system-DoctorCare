@@ -1,0 +1,83 @@
+
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact | DoctorCare{% endblock %}
+
+{% block content %}
+
+<!-- CONTACT HERO -->
+<section class="contact-hero fade-in-up">
+    <h1>Contact Us</h1>
+    <p>We're here to help you. Reach out anytime!</p>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+
+    <div class="contact-container">
+
+        <!-- IMAGE / MAP -->
+        <div class="contact-image fade-in-left">
+            <img src="{% static 'images/map.jpg' %}" alt="Map">
+        </div>
+
+        <!-- FORM + INFO -->
+        <div class="contact-form fade-in-right">
+            <h2>Get In Touch</h2>
+
+            <!-- ✅ CONNECTED FORM -->
+            <form method="post">
+                {% csrf_token %}
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Phone Number"
+                >
+
+                <textarea
+                    name="message"
+                    placeholder="Your Message"
+                    required
+                ></textarea>
+
+                <button type="submit" class="btn-primary">
+                    Send Message
+                </button>
+            </form>
+
+            <!-- CONTACT INFO -->
+            <div class="contact-details">
+                <h3>Contact Information</h3>
+
+                <p><strong>📍 Address:</strong> DoctorCare Clinic, MG Road, Kochi</p>
+                <p><strong>📞 Phone:</strong> +91 9988776655</p>
+                <p><strong>✉ Email:</strong> support@doctorcare.com</p>
+                <p><strong>⏳ Working Hours:</strong> Mon–Sat (9:00 AM to 8:00 PM)</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

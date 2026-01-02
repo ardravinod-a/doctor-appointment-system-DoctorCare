@@ -1,0 +1,52 @@
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | DoctorCare{% endblock %}
+
+{% block content %}
+
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-image"  style="width: 100;">
+        <img src="{% static 'images/hero.png' %}" alt="Healthcare">
+    </div>
+    <div class="hero-content">
+        <h1>We Care For Your Health</h1>
+        <p>Book trusted doctors anytime — just a click away.</p>
+        <a href="/login/" class="hero-btn">Book Appointment</a>
+    </div>
+
+    
+</section>
+
+<!-- SERVICES -->
+<section class="services-section">
+    <h2>Our Specialists</h2>
+
+    <div class="service-cards">
+        <div class="card">
+            <img src="{% static 'images/doctor1.jpg' %}">
+            <h3>General Physician</h3>
+            <p>Consult for common health issues and checkups.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/doctor2.jpg' %}">
+            <h3>Cardiologist</h3>
+            <p>Heart-related treatments and monitoring.</p>
+        </div>
+
+        <div class="card">
+            <img src="{% static 'images/doctor3.jpg' %}">
+            <h3>Dentist</h3>
+            <p>Professional dental care with comfort.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+
+
+
+{% extends "patient/base.html" %}
+
+{% block content %}
+<h2>Edit Profile</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Email</label><br>
+    <input
+        type="email"
+        name="email"
+        value="{{ user.email }}"
+        required
+    ><br><br>
+
+    <label>Age</label><br>
+    <input
+        type="number"
+        name="age"
+        value="{{ profile.age|default:'' }}"
+    ><br><br>
+
+    <label>Phone</label><br>
+    <input
+        type="text"
+        name="phone"
+        value="{{ profile.phone|default:'' }}"
+    ><br><br>
+
+    <button type="submit">Save Changes</button>
+</form>
+
+{% endblock %}

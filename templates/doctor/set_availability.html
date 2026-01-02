@@ -1,0 +1,40 @@
+{% extends 'doctor/base.html' %}
+
+{% block content %}
+<h2>Set Availability</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Day</label>
+    <select name="day" required>
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+    </select>
+
+    <label>Start Time</label>
+    <input type="time" name="start_time" required>
+
+    <label>End Time</label>
+    <input type="time" name="end_time" required>
+
+    <button type="submit">Add Availability</button>
+</form>
+
+<hr>
+
+<h3>Your Availabilities</h3>
+<ul>
+    {% for a in availabilities %}
+        <li>{{ a.day }} : {{ a.start_time }} - {{ a.end_time }}</li>
+    {% empty %}
+        <li>No availability set yet</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

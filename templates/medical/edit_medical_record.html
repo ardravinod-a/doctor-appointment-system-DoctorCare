@@ -1,0 +1,89 @@
+
+
+
+
+<h2 style="
+    text-align:center;
+    margin-bottom:20px;
+    color:#0a7bc2;
+">
+    Edit Medical Record
+</h2>
+
+<form method="POST" style="
+    max-width:600px;
+    margin:0 auto;
+    background:#ffffff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+">
+    {% csrf_token %}
+
+    <!-- Diagnosis -->
+    <div style="margin-bottom:18px;">
+        <label style="
+            display:block;
+            font-weight:600;
+            margin-bottom:6px;
+        ">
+            Diagnosis
+        </label>
+        <textarea name="diagnosis" rows="4" style="
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            font-size:15px;
+        ">{{ record.diagnosis }}</textarea>
+    </div>
+
+    <!-- Prescription -->
+    <div style="margin-bottom:18px;">
+        <label style="
+            display:block;
+            font-weight:600;
+            margin-bottom:6px;
+        ">
+            Prescription
+        </label>
+        <textarea name="prescription" rows="4" style="
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            font-size:15px;
+        ">{{ record.prescription }}</textarea>
+    </div>
+
+    <!-- Notes -->
+    <div style="margin-bottom:22px;">
+        <label style="
+            display:block;
+            font-weight:600;
+            margin-bottom:6px;
+        ">
+            Notes
+        </label>
+        <textarea name="notes" rows="4" style="
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            font-size:15px;
+        ">{{ record.notes }}</textarea>
+    </div>
+
+    <!-- Save Button -->
+    <button type="submit" style="
+        background:#0a7bc2;
+        color:#ffffff;
+        border:none;
+        padding:12px 28px;
+        border-radius:8px;
+        font-size:16px;
+        cursor:pointer;
+    ">
+        Save
+    </button>
+</form>

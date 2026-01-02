@@ -1,0 +1,26 @@
+
+
+
+{% load static %}
+
+<nav class="navbar">
+    <!-- LEFT: LOGO + NAME -->
+    <div class="logo-section">
+        <img src="{% static 'images/logo.png' %}" alt="DoctorCare Logo" class="logo-img">
+        <span class="logo-text">DoctorCare</span>
+    </div>
+
+    <!-- RIGHT: NAV LINKS -->
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/contact/">Contact</a></li>
+
+        {% if user.is_authenticated %}
+            <li><a href="/logout/" class="login-btn">Logout</a></li>
+        {% else %}
+            <li><a href="/login/" class="login-btn">Login</a></li>
+        {% endif %}
+    </ul>
+</nav>

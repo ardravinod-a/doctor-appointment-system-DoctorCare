@@ -1,0 +1,24 @@
+
+
+
+{% extends 'patient/base.html' %}
+{% load static %}
+
+{% block title %}Appointments{% endblock %}
+
+{% block content %}
+<h1>Book Appointment</h1>
+
+<div class="card">
+    <img src="{% static 'images/doctor2.jpg' %}" alt="Doctor">
+
+    <h2>Dr. John (Cardiologist)</h2>
+    <p>Available: Mon–Fri</p>
+
+    <!-- ✅ CORRECT WORKING BUTTON -->
+    <a class="btn" href="{% url 'book_appointment' %}">
+        Book Now
+    </a>
+</div>
+
+{% endblock %}
